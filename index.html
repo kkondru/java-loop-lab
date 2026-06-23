@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Loop Visual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="hero fade-in">
+      <p class="eyebrow">Classroom Visualizer</p>
+      <h1>Java Loop Visual Lab</h1>
+      <p class="subtitle">Browser UI built with HTML/CSS/JS, logic demonstrated with Java loop syntax.</p>
+    </header>
+
+    <section class="panel controls slide-up">
+      <div class="control-row">
+        <label for="loopType">Loop Type</label>
+        <select id="loopType">
+          <option value="for">for loop</option>
+          <option value="while">while loop</option>
+        </select>
+      </div>
+
+      <div id="forInputs" class="input-grid">
+        <label>start <input id="forStart" type="number" value="1" /></label>
+        <label>end <input id="forEnd" type="number" value="5" /></label>
+        <label>step <input id="forStep" type="number" value="1" /></label>
+      </div>
+
+      <div id="whileInputs" class="input-grid hidden">
+        <label>start count <input id="whileStart" type="number" value="5" /></label>
+        <label>decrement <input id="whileDec" type="number" value="1" min="1" /></label>
+      </div>
+
+      <div class="control-row">
+        <label for="speed">Speed: <span id="speedLabel">700ms</span></label>
+        <input id="speed" type="range" min="150" max="1500" step="50" value="700" />
+      </div>
+
+      <div class="btn-row">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="stepBtn">Step</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel code-panel slide-up" style="animation-delay: 120ms;">
+        <h2>Java Code View</h2>
+        <div id="codeBlock" class="code-block" aria-live="polite"></div>
+      </article>
+
+      <article class="panel status-panel slide-up" style="animation-delay: 220ms;">
+        <h2>Execution State</h2>
+        <p id="phaseTag" class="phase">phase: idle</p>
+        <p id="message" class="message">Choose a loop and press Start.</p>
+        <div id="vars" class="vars"></div>
+      </article>
+    </section>
+
+    <section class="panel timeline-panel slide-up" style="animation-delay: 320ms;">
+      <h2>Iteration Timeline</h2>
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

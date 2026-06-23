@@ -1,0 +1,266 @@
+:root {
+  --bg: #f6f8f4;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(16, 33, 33, 0.12);
+  --ink: #112125;
+  --muted: #3f5a5f;
+  --accent: #0d9488;
+  --accent-2: #ea580c;
+  --accent-soft: rgba(13, 148, 136, 0.14);
+  --danger: #be123c;
+  --shadow: 0 16px 42px rgba(17, 33, 37, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.2), transparent 34%),
+    radial-gradient(circle at 90% 0%, rgba(234, 88, 12, 0.18), transparent 32%),
+    linear-gradient(165deg, #f4f8f2 0%, #f5f0e8 100%);
+  padding: 24px 16px 40px;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.bg-shape-a {
+  width: 240px;
+  height: 240px;
+  top: -60px;
+  right: -40px;
+  background: rgba(13, 148, 136, 0.16);
+}
+
+.bg-shape-b {
+  width: 280px;
+  height: 280px;
+  bottom: -120px;
+  left: -80px;
+  background: rgba(234, 88, 12, 0.14);
+}
+
+.app {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  margin: 6px 0 4px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.controls {
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.control-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+label {
+  font-size: 0.95rem;
+  color: var(--muted);
+  display: block;
+}
+
+select,
+input {
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 33, 37, 0.18);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.98rem;
+  padding: 10px 12px;
+  font-family: inherit;
+}
+
+.input-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  background: linear-gradient(120deg, var(--accent), #14b8a6);
+  color: white;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+}
+
+button.ghost {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid rgba(17, 33, 37, 0.2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.code-block {
+  background: #102024;
+  color: #e6f7f5;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.code-line {
+  display: block;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+.code-line.active {
+  background: rgba(13, 148, 136, 0.32);
+}
+
+.phase {
+  margin: 0 0 8px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  color: var(--accent-2);
+}
+
+.message {
+  margin: 0 0 10px;
+  min-height: 2.8em;
+}
+
+.vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.86rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  gap: 8px;
+}
+
+.tick {
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 33, 37, 0.16);
+  background: #fff;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 0.83rem;
+}
+
+.tick.done {
+  background: linear-gradient(180deg, #dcfce7, #bbf7d0);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+
+.tick.current {
+  background: linear-gradient(180deg, #ffedd5, #fed7aa);
+  border-color: rgba(194, 65, 12, 0.45);
+}
+
+.fade-in {
+  animation: fadeIn 700ms ease both;
+}
+
+.slide-up {
+  animation: slideUp 620ms ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
